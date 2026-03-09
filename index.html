@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0, user-scalable=no">
+    <title>Autenticación - Solla</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- SCREEN: Keypad (ID Entry) -->
+    <div id="screen-keypad" class="screen active">
+        <div class="screen-content">
+            <h1 class="screen-title">Ingrese su número de documento</h1>
+            <div class="input-row">
+                <input type="text" id="doc-input" class="doc-input" readonly placeholder="Número de documento">
+                <button class="btn-borrar" id="btn-borrar">borrar</button>
+            </div>
+            <div class="keypad">
+                <div class="keypad-row">
+                    <button class="key" data-value="1">1</button>
+                    <button class="key" data-value="2">2</button>
+                    <button class="key" data-value="3">3</button>
+                </div>
+                <div class="keypad-row">
+                    <button class="key" data-value="4">4</button>
+                    <button class="key" data-value="5">5</button>
+                    <button class="key" data-value="6">6</button>
+                </div>
+                <div class="keypad-row">
+                    <button class="key" data-value="7">7</button>
+                    <button class="key" data-value="8">8</button>
+                    <button class="key" data-value="9">9</button>
+                </div>
+                <div class="keypad-row">
+                    <button class="key" data-value="0">0</button>
+                    <button class="key key-siguiente" id="btn-siguiente" disabled>SIGUIENTE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN: Processing -->
+    <div id="screen-processing" class="screen">
+        <div class="screen-content center-content">
+            <div class="spinner"></div>
+            <p class="processing-text">Procesando...</p>
+        </div>
+    </div>
+
+    <!-- SCREEN: Confirm Name -->
+    <div id="screen-confirm" class="screen">
+        <div class="screen-content center-content">
+            <h1 class="screen-title">¿Es usted?</h1>
+            <p id="user-name-display" class="user-name"></p>
+            <div class="confirm-buttons">
+                <button class="btn btn-correcto" id="btn-correcto">CORRECTO</button>
+                <button class="btn btn-incorrecto" id="btn-incorrecto">INCORRECTO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN: Date Entry -->
+    <div id="screen-date" class="screen">
+        <div class="screen-content">
+            <h1 class="screen-title">Fecha de Expedición</h1>
+            <div class="input-row">
+                <input type="text" id="date-input" class="doc-input" readonly placeholder="DD/MM/AAAA">
+                <button class="btn-borrar" id="btn-date-borrar">borrar</button>
+            </div>
+            <div class="keypad">
+                <div class="keypad-row">
+                    <button class="key date-key" data-value="1">1</button>
+                    <button class="key date-key" data-value="2">2</button>
+                    <button class="key date-key" data-value="3">3</button>
+                </div>
+                <div class="keypad-row">
+                    <button class="key date-key" data-value="4">4</button>
+                    <button class="key date-key" data-value="5">5</button>
+                    <button class="key date-key" data-value="6">6</button>
+                </div>
+                <div class="keypad-row">
+                    <button class="key date-key" data-value="7">7</button>
+                    <button class="key date-key" data-value="8">8</button>
+                    <button class="key date-key" data-value="9">9</button>
+                </div>
+                <div class="keypad-row">
+                    <button class="key date-key" data-value="0">0</button>
+                    <button class="key key-siguiente" id="btn-date-siguiente" disabled>SIGUIENTE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN: Success -->
+    <div id="screen-success" class="screen">
+        <div class="screen-content center-content">
+            <h1 class="success-text">¡¡Bienvenido!!</h1>
+        </div>
+    </div>
+
+    <!-- SCREEN: Error / Message -->
+    <div id="screen-message" class="screen">
+        <div class="screen-content center-content">
+            <p id="message-text" class="message-text"></p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/ui-feedback.js"></script>
+    <script src="js/dn-parser.js"></script>
+    <script src="js/graph-service.js"></script>
+    <script src="js/keypad.js"></script>
+    <script src="js/date-validator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
