@@ -36,8 +36,7 @@ jspm_packages/
 Thumbs.db
 
 # Credentials
-*.dax
-credential.*
+# credential.dax - needed in production for config
 
 # Build outputs
 dist/
